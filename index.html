@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Upload</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background:#f5f5f5;
+            padding:40px;
+        }
+
+        .container{
+            background:white;
+            width:500px;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0px 0px 10px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            color:#333;
+        }
+
+        button{
+            background:#007bff;
+            color:white;
+            border:none;
+            padding:10px 20px;
+            margin-top:20px;
+            cursor:pointer;
+            border-radius:5px;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+
+        #message{
+            margin-top:20px;
+            font-weight:bold;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Upload Employee Excel File</h1>
+
+    <input type="file" id="fileInput">
+
+    <br>
+
+    <button onclick="uploadFile()">Upload</button>
+
+    <div id="message"></div>
+
+</div>
+
+<script>
+
+async function uploadFile(){
+
+    const fileInput = document.getElementById('fileInput');
+
+    const file = fileInput.files[0];
+
+    if(!file){
+        alert("Please select file");
+        return;
+    }
+
+    const formData = new FormData();
+
+    formData.append('file', file);
+
+    const response = await fetch('http://127.0.0.1:8000/upload-employees',{
+        method:'POST',
+        body:formData
+    });
+
+    const data = await response.json();
+
+    document.getElementById('message').innerHTML =
+        data.message + '<br>Rows Inserted : ' + data.rows_inserted;
+}
+
+</script>
+
+</body>
+</html>
